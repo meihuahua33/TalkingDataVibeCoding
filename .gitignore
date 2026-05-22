@@ -1,0 +1,23 @@
+# Maven
+target/
+*.jar
+!src/**/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Java
+*.class
+*.log
+hs_err_pid*
+
+# Maven wrapper
+!.mvn/wrapper/maven-wrapper.jar

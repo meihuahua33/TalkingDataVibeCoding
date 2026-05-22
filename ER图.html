@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>高校选课管理系统 ER 图</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: #ffffff;
+  display: inline-block;
+  padding: 24px;
+}
+</style>
+</head>
+<body>
+<svg id="canvas"></svg>
+<script>
+(function() {
+var NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text) {
+  var e = document.createElementNS(NS, tag);
+  if (attrs) for (var k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+function mt(str, fs) {
+  var w = 0;
+  for (var i = 0; i < str.length; i++) w += str.charCodeAt(i) > 127 ? fs : fs * 0.6;
+  return w;
+}
+
+var svg = document.getElementById('canvas');
+
+// ======== 数据定义 ========
+var title = '高校选课管理系统 — 核心数据模型 ER 图';
+var subtitle = 'Course Enrollment System · Entity Relationship Diagram';
+
+var tables = [
+  { id: 'students', label: '学生表 students', type: 'core', x: 0, y: 0, fields: [
+    { name: 'student_id', dtype: 'VARCHAR(20)', pk: true },
+    { name: 'student_name', dtype: 'VARCHAR(50)' },
+    { name: 'major', dtype: 'VARCHAR(50)' },
+    { name: 'grade', dtype: 'VARCHAR(4)' },
+    { name: 'email', dtype: 'VARCHAR(100)' },
+    { name: 'phone', dtype: 'VARCHAR(20)' }
+  ]},
+  { id: 'courses', label: '课程表 courses', type: 'core', x: 0, y: 0, fields: [
+    { name: 'course_id', dtype: 'VARCHAR(20)', pk: true },
+    { name: 'course_name', dtype: 'VARCHAR(50)' },
+    { name: 'course_type', dtype: 'VARCHAR(20)' },
+    { name: 'capacity', dtype: 'INT' },
+    { name: 'enrolled_cnt', dtype: 'INT' },
+    { name: 'credit', dtype: 'DECIMAL(3,1)' }
+  ]},
+  { id: 'teachers', label: '教师表 teachers', type: 'normal', x: 0, y: 0, fields: [
+    { name: 'teacher_id', dtype: 'VARCHAR(20)', pk: true },
+    { name: 'teacher_name', dtype: 'VARCHAR(50)' },
+    { name: 'department', dtype: 'VARCHAR(50)' },
+    { name: 'title', dtype: 'VARCHAR(20)' },
+    { name: 'email', dtype: 'VARCHAR(100)' },
+    { name: 'phone', dtype: 'VARCHAR(20)' }
+  ]},
+  { id: 'enrollments', label: '选课记录表 enrollments', type: 'junction', x: 0, y: 0, fields: [
+    { name: 'student_id', dtype: 'VARCHAR(20)', pk: true, fk: true },
+    { name: 'course_id', dtype: 'VARCHAR(20)', pk: true, fk: true },
+    { name: 'enroll_time', dtype: 'DATETIME' },
+    { name: 'score', dtype: 'DECIMAL(4,1)' }
+  ]},
+  { id: 'course_assignments', label: '课程分配表 course_assignments', type: 'junction', x: 0, y: 0, fields: [
+    { name: 'id', dtype: 'BIGINT', pk: true },
+    { name: 'teacher_id', dtype: 'VARCHAR(20)', fk: true },
+    { name: 'course_id', dtype: 'VARCHAR(20)', fk: true },
+    { name: 'semester', dtype: 'VARCHAR(11)' },
+    { name: 'classroom', dtype: 'VARCHAR(50)' },
+    { name: 'schedule_time', dtype: 'VARCHAR(50)' }
+  ]}
+];
+
+var relations = [
+  { from: 'students', to: 'enrollments', fromCard: '||', toCard: '|{' },
+  { from: 'courses', to: 'enrollments', fromCard: '||', toCard: '|{' },
+  { from: 'teachers', to: 'course_assignments', fromCard: '||', toCard: '|{' },
+  { from: 'courses', to: 'course_assignments', fromCard: '||', toCard: '|{' }
+];
+
+// ======== 主题 ========
+var theme = {
+  title: '#1a1a2e',
+  subtitle: '#888888',
+  tableTypes: {
+    core:     { headerBg: '#3B82F6', headerText: '#FFFFFF', pkColor: '#3B82F6' },
+    normal:   { headerBg: '#10B981', headerText: '#FFFFFF', pkColor: '#10B981' },
+    junction: { headerBg: '#64748B', headerText: '#FFFFFF', pkColor: '#64748B' }
+  },
+  field: { text: '#1E293B', type: '#94A3B8', fk: '#8B5CF6', divider: '#F1F5F9' },
+  table: { bg: '#FFFFFF', border: '#E2E8F0' },
+  line: { color: '#94A3B8', width: 1.5 }
+};
+
+// ======== 布局参数 ========
+var HEADER_H = 30;
+var HEADER_BRIDGE = 5;
+var FIELD_H = 21;
+var FIELD_PAD_X = 10;
+var TABLE_MIN_W = 185;
+var TITLE_AREA_H = 52;
+var PADDING = 24;
+
+// 计算表宽
+var maxW = TABLE_MIN_W;
+tables.forEach(function(t) {
+  var lw = mt(t.label, 13) + 24;
+  if (lw > maxW) maxW = lw;
+  t.fields.forEach(function(f) {
+    var suffix = f.pk && f.fk ? ' · PK/FK' : f.pk ? ' · PK' : f.fk ? ' · FK' : '';
+    var fw = mt(f.name, 11) + mt(f.dtype + suffix, 10) + FIELD_PAD_X * 2 + 28;
+    if (fw > maxW) maxW = fw;
+  });
+});
+maxW = Math.min(maxW, 235);
+
+var tableMap = {};
+tables.forEach(function(t) {
+  var h = HEADER_H + HEADER_BRIDGE + t.fields.length * FIELD_H + 6;
+  tableMap[t.id] = { id: t.id, label: t.label, type: t.type, fields: t.fields, w: maxW, h: h };
+});
+
+// ======== 手动布局 ========
+// 三列布局：左(students→enrollments), 中(courses), 右(teachers→course_assignments)
+// 行1: students,        courses,         teachers
+// 行2: enrollments,     (gap),           course_assignments
+
+var COL_GAP = 55;
+var ROW_GAP = 70;
+
+// 列宽度
+var leftW = maxW;
+var centerW = maxW;
+var rightW = maxW;
+
+// 列 X 起点
+var leftX = 0;
+var centerX = leftX + leftW + COL_GAP;
+var rightX = centerX + centerW + COL_GAP;
+
+// 行 Y 起点 (after title)
+var topY = TITLE_AREA_H;
+var botY = topY + tableMap['students'].h + ROW_GAP;
+
+// 位置分配
+tableMap['students'].x = leftX;
+tableMap['students'].y = topY;
+
+tableMap['courses'].x = centerX;
+tableMap['courses'].y = topY;
+
+tableMap['teachers'].x = rightX;
+tableMap['teachers'].y = topY;
+
+// enrollments 放左列下方
+tableMap['enrollments'].x = leftX;
+tableMap['enrollments'].y = botY;
+
+// course_assignments 放右列下方
+tableMap['course_assignments'].x = rightX;
+tableMap['course_assignments'].y = botY;
+
+// 更新 cx, cy
+Object.keys(tableMap).forEach(function(id) {
+  var n = tableMap[id];
+  n.cx = n.x + n.w / 2;
+  n.cy = n.y + n.h / 2;
+});
+
+// ======== 画布尺寸 ========
+var svgW = rightX + maxW + PADDING;
+var svgH = botY + tableMap['enrollments'].h + 56 + PADDING;
+
+svg.setAttribute('width', svgW);
+svg.setAttribute('height', svgH);
+svg.setAttribute('viewBox', '0 0 ' + svgW + ' ' + svgH);
+
+// ======== 渲染层 ========
+var defs = el('defs');
+// 箭头 marker (不使用 crow's foot 时才用)
+var arrow = el('marker', { id: 'arrow', markerWidth: 8, markerHeight: 6, refX: 8, refY: 3, orient: 'auto' });
+arrow.appendChild(el('path', { d: 'M0,0.5 L7,3 L0,5.5', fill: 'none', stroke: theme.line.color, 'stroke-width': 1.2, 'stroke-linecap': 'round' }));
+defs.appendChild(arrow);
+svg.appendChild(defs);
+
+var lineGroup = el('g'); svg.appendChild(lineGroup);
+var nodeGroup = el('g'); svg.appendChild(nodeGroup);
+
+// ======== 标题 ========
+var tEl = el('text', { x: 0, y: 18, 'font-size': 16, 'font-weight': 700, fill: theme.title, 'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif" });
+tEl.textContent = title; nodeGroup.appendChild(tEl);
+var stEl = el('text', { x: 0, y: 36, 'font-size': 12, fill: theme.subtitle, 'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif" });
+stEl.textContent = subtitle; nodeGroup.appendChild(stEl);
+
+// ======== Crow's foot 绘制 ========
+function drawCrowsFoot(group, x, y, angle, symbol, color, lineW) {
+  var cos = Math.cos(angle), sin = Math.sin(angle);
+  function rp(dx, dy) { return { x: x + dx * cos - dy * sin, y: y + dx * sin + dy * cos }; }
+  function addLine(p1, p2) {
+    group.appendChild(el('line', { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, stroke: color, 'stroke-width': lineW }));
+  }
+  function drawBar(dist) { addLine(rp(dist, -6), rp(dist, 6)); }
+  function drawCircle(dist) {
+    var c = rp(dist, 0);
+    group.appendChild(el('circle', { cx: c.x, cy: c.y, r: 4, fill: '#FFFFFF', stroke: color, 'stroke-width': lineW }));
+  }
+  function drawFork(baseDist) {
+    var tip = rp(baseDist + 10, 0);
+    addLine(tip, rp(baseDist, 0));
+    addLine(tip, rp(baseDist, -7));
+    addLine(tip, rp(baseDist, 7));
+  }
+  if (symbol === '||') { drawBar(6); drawBar(12); }
+  else if (symbol === '|o') { drawBar(6); drawCircle(16); }
+  else if (symbol === '|{') { drawBar(6); drawFork(6); }
+  else if (symbol === 'o{') { drawCircle(6); drawFork(14); }
+}
+
+// ======== 绘制关系连线 ========
+function findEdge(fromNode, toNode) {
+  // 返回 { sx, sy, fromAngle } 和 { ex, ey, toAngle }
+  var fromCx = fromNode.cx, fromCy = fromNode.cy;
+  var toCx = toNode.cx, toCy = toNode.cy;
+
+  // 判断连接方向
+  var dx = toCx - fromCx;
+  var dy = toCy - fromCy;
+
+  var sx, sy, fromAngle, ex, ey, toAngle;
+
+  if (Math.abs(dy) > Math.abs(dx)) {
+    // 纵向连接为主
+    if (dy > 0) {
+      // from 下方 → to 上方
+      sx = fromCx; sy = fromNode.y + fromNode.h;
+      ex = toCx; ey = toNode.y;
+      fromAngle = Math.PI / 2; toAngle = -Math.PI / 2;
+    } else {
+      // from 上方 → to 下方
+      sx = fromCx; sy = fromNode.y;
+      ex = toCx; ey = toNode.y + toNode.h;
+      fromAngle = -Math.PI / 2; toAngle = Math.PI / 2;
+    }
+  } else {
+    // 横向连接
+    if (dx > 0) {
+      sx = fromNode.x + fromNode.w; sy = fromCy;
+      ex = toNode.x; ey = toCy;
+      fromAngle = 0; toAngle = Math.PI;
+    } else {
+      sx = fromNode.x; sy = fromCy;
+      ex = toNode.x + toNode.w; ey = toCy;
+      fromAngle = Math.PI; toAngle = 0;
+    }
+  }
+  return { sx: sx, sy: sy, fromAngle: fromAngle, ex: ex, ey: ey, toAngle: toAngle };
+}
+
+relations.forEach(function(rel) {
+  var fromNode = tableMap[rel.from];
+  var toNode = tableMap[rel.to];
+  var edge = findEdge(fromNode, toNode);
+
+  // 用贝塞尔曲线或折线连接
+  var RR = 8;
+  var midY = (edge.sy + edge.ey) / 2;
+
+  var d;
+  if (Math.abs(edge.sx - edge.ex) < 10) {
+    // 几乎垂直
+    d = 'M' + edge.sx + ',' + edge.sy +
+        ' L' + edge.sx + ',' + midY +
+        ' L' + edge.ex + ',' + midY +
+        ' L' + edge.ex + ',' + edge.ey;
+  } else {
+    // 有水平偏移，用折线
+    d = 'M' + edge.sx + ',' + edge.sy +
+        ' L' + edge.sx + ',' + midY +
+        ' L' + edge.ex + ',' + midY +
+        ' L' + edge.ex + ',' + edge.ey;
+  }
+
+  lineGroup.appendChild(el('path', {
+    d: d, stroke: theme.line.color, 'stroke-width': theme.line.width, fill: 'none'
+  }));
+
+  // Crow's foot symbols
+  if (rel.fromCard && fromNode) {
+    drawCrowsFoot(lineGroup, edge.sx, edge.sy, edge.fromAngle, rel.fromCard, theme.line.color, theme.line.width);
+  }
+  if (rel.toCard && toNode) {
+    drawCrowsFoot(lineGroup, edge.ex, edge.ey, edge.toAngle, rel.toCard, theme.line.color, theme.line.width);
+  }
+});
+
+// ======== 绘制表 ========
+tables.forEach(function(t) {
+  var node = tableMap[t.id];
+  var x = node.x, y = node.y, w = node.w, h = node.h;
+  var ts = theme.tableTypes[node.type] || theme.tableTypes.junction;
+
+  // 外边框阴影
+  nodeGroup.appendChild(el('rect', {
+    x: x + 2, y: y + 2, width: w, height: h,
+    rx: 6, fill: 'rgba(0,0,0,0.04)'
+  }));
+
+  // 外边框
+  nodeGroup.appendChild(el('rect', {
+    x: x, y: y, width: w, height: h,
+    rx: 6, fill: theme.table.bg, stroke: theme.table.border, 'stroke-width': 1
+  }));
+
+  // 表头
+  nodeGroup.appendChild(el('rect', {
+    x: x, y: y, width: w, height: HEADER_H,
+    rx: 6, fill: ts.headerBg
+  }));
+  nodeGroup.appendChild(el('rect', {
+    x: x, y: y + HEADER_H - 4, width: w, height: HEADER_BRIDGE + 4,
+    fill: ts.headerBg
+  }));
+
+  // 表头文字
+  var headerText = el('text', {
+    x: x + w / 2, y: y + HEADER_H / 2 + 2,
+    'text-anchor': 'middle', 'dominant-baseline': 'central',
+    'font-size': 13, 'font-weight': 700, fill: ts.headerText,
+    'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif"
+  });
+  headerText.textContent = node.label; nodeGroup.appendChild(headerText);
+
+  // 字段
+  var fieldStartY = y + HEADER_H + HEADER_BRIDGE;
+  node.fields.forEach(function(f, fi) {
+    var fy = fieldStartY + fi * FIELD_H;
+
+    var nameColor = f.pk ? ts.pkColor : f.fk ? theme.field.fk : theme.field.text;
+    var nameWeight = (f.pk || f.fk) ? 600 : 400;
+    var nameEl = el('text', {
+      x: x + FIELD_PAD_X, y: fy + FIELD_H / 2 + 1,
+      'dominant-baseline': 'central',
+      'font-size': 11, 'font-weight': nameWeight, fill: nameColor,
+      'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif"
+    });
+    nameEl.textContent = f.name; nodeGroup.appendChild(nameEl);
+
+    var suffix = f.pk && f.fk ? ' · PK/FK' : f.pk ? ' · PK' : f.fk ? ' · FK' : '';
+    var typeEl = el('text', {
+      x: x + w - FIELD_PAD_X, y: fy + FIELD_H / 2 + 1,
+      'text-anchor': 'end', 'dominant-baseline': 'central',
+      'font-size': 10, fill: theme.field.type,
+      'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif"
+    });
+    typeEl.textContent = f.dtype + suffix; nodeGroup.appendChild(typeEl);
+
+    if (fi < node.fields.length - 1) {
+      nodeGroup.appendChild(el('line', {
+        x1: x + FIELD_PAD_X, y1: fy + FIELD_H,
+        x2: x + w - FIELD_PAD_X, y2: fy + FIELD_H,
+        stroke: theme.field.divider, 'stroke-width': 1
+      }));
+    }
+  });
+});
+
+// ======== 图例 ========
+var legendY = botY + tableMap['enrollments'].h + 22;
+var legendItems = [
+  { color: theme.tableTypes.core.headerBg, label: '核心实体表' },
+  { color: theme.tableTypes.normal.headerBg, label: '业务表' },
+  { color: theme.tableTypes.junction.headerBg, label: '关联表 / 中间表' }
+];
+var lx = 2;
+legendItems.forEach(function(item) {
+  nodeGroup.appendChild(el('rect', { x: lx, y: legendY, width: 16, height: 12, rx: 3, fill: item.color }));
+  var lt = el('text', { x: lx + 22, y: legendY + 10, 'font-size': 11, fill: '#64748B', 'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif" });
+  lt.textContent = item.label; nodeGroup.appendChild(lt);
+  lx += mt(item.label, 11) + 42;
+});
+// FK 标注
+var fkLabel = el('text', { x: lx, y: legendY + 10, 'font-size': 11, 'font-weight': 600, fill: theme.field.fk, 'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif" });
+fkLabel.textContent = 'FK'; nodeGroup.appendChild(fkLabel);
+var fkDesc = el('text', { x: lx + 16, y: legendY + 10, 'font-size': 11, fill: '#64748B', 'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif" });
+fkDesc.textContent = '外键字段（紫色标注）'; nodeGroup.appendChild(fkDesc);
+
+// 关系说明
+var relY = legendY + 16;
+var relNote = el('text', { x: 2, y: relY, 'font-size': 10, fill: '#94A3B8', 'font-family': "-apple-system,system-ui,'PingFang SC',sans-serif" });
+relNote.textContent = '| 恰一个    |{ 一或多    —— 实线 = 强依赖关系（Identifying）'; nodeGroup.appendChild(relNote);
+
+})();
+</script>
+</body>
+</html>
