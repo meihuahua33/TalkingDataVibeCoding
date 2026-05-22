@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="draw.io" modified="2026-05-22T00:00:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram name="高校选课管理系统 ER 图" id="er-diagram">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="750" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ========== 标题 ========== -->
+        <mxCell id="title" value="高校选课管理系统 — 核心数据模型 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;fontColor=#1a1a2e;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="500" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Course Enrollment System · Entity Relationship Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#888888;" vertex="1" parent="1">
+          <mxGeometry x="30" y="46" width="400" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 学生表 students（核心实体 — 蓝色） -->
+        <!-- ============================================================ -->
+        <mxCell id="students" value="学生表 students" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#3B82F6;strokeColor=#3B82F6;align=center;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="210" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f1" value="student_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#3B82F6;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f1-type" value="VARCHAR(20) · PK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f2" value="student_name" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f2-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f3" value="major" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f3-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f4" value="grade" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f4-type" value="VARCHAR(4)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f5" value="email" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f5-type" value="VARCHAR(100)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f6" value="phone" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="students-f6-type" value="VARCHAR(20)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="students">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 课程表 courses（核心实体 — 蓝色） -->
+        <!-- ============================================================ -->
+        <mxCell id="courses" value="课程表 courses" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#3B82F6;strokeColor=#3B82F6;align=center;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="310" y="90" width="210" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f1" value="course_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#3B82F6;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f1-type" value="VARCHAR(20) · PK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f2" value="course_name" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f2-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f3" value="course_type" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f3-type" value="VARCHAR(20)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f4" value="capacity" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f4-type" value="INT" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f5" value="enrolled_cnt" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f5-type" value="INT" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f6" value="credit" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="courses-f6-type" value="DECIMAL(3,1)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="courses">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 教师表 teachers（业务实体 — 绿色） -->
+        <!-- ============================================================ -->
+        <mxCell id="teachers" value="教师表 teachers" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#10B981;strokeColor=#10B981;align=center;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="90" width="210" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f1" value="teacher_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#10B981;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f1-type" value="VARCHAR(20) · PK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f2" value="teacher_name" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f2-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f3" value="department" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f3-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f4" value="title" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f4-type" value="VARCHAR(20)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f5" value="email" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f5-type" value="VARCHAR(100)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f6" value="phone" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="teachers-f6-type" value="VARCHAR(20)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="teachers">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 选课记录表 enrollments（中间表 — 灰色） -->
+        <!-- ============================================================ -->
+        <mxCell id="enrollments" value="选课记录表 enrollments" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#64748B;strokeColor=#64748B;align=center;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="360" width="210" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f1" value="student_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#8B5CF6;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f1-type" value="VARCHAR(20) · PK/FK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f2" value="course_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#8B5CF6;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f2-type" value="VARCHAR(20) · PK/FK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f3" value="enroll_time" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f3-type" value="DATETIME" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f4" value="score" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="108" width="210" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="enrollments-f4-type" value="DECIMAL(4,1)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="enrollments">
+          <mxGeometry y="108" width="210" height="32" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 课程分配表 course_assignments（中间表 — 灰色） -->
+        <!-- ============================================================ -->
+        <mxCell id="course_assignments" value="课程分配表 course_assignments" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;fontStyle=1;fontSize=13;fontColor=#FFFFFF;fillColor=#64748B;strokeColor=#64748B;align=center;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="360" width="210" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f1" value="id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#64748B;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f1-type" value="BIGINT · PK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="30" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f2" value="teacher_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#8B5CF6;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f2-type" value="VARCHAR(20) · FK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="56" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f3" value="course_id" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#8B5CF6;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f3-type" value="VARCHAR(20) · FK" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="82" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f4" value="semester" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f4-type" value="VARCHAR(11)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="108" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f5" value="classroom" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f5-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="134" width="210" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f6" value="schedule_time" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=11;fontColor=#1E293B;align=left;verticalAlign=middle;spacingLeft=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ca-f6-type" value="VARCHAR(50)" style="shape=partialRectangle;top=0;left=0;right=0;bottom=0;fillColor=#FFFFFF;strokeColor=#E2E8F0;fontSize=10;fontColor=#94A3B8;align=right;verticalAlign=middle;spacingRight=10;html=1;overflow=hidden;whiteSpace=wrap;" vertex="1" parent="course_assignments">
+          <mxGeometry y="160" width="210" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 关系连线（Crow's Foot 标记） -->
+        <!-- ============================================================ -->
+
+        <!-- students (1) ── (N) enrollments -->
+        <mxCell id="rel1" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=one;startArrow=crowsFoot;endFill=0;startFill=0;strokeColor=#94A3B8;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="students" target="enrollments">
+          <mxGeometry x="-0.2" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <!-- label for rel1 -->
+        <mxCell id="rel1-label" value="1 : N" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=1;labelBackgroundColor=#FFFFFF;resizable=0;points=[];" vertex="1" connectable="0" parent="rel1">
+          <mxGeometry x="-0.3" y="1" relative="1" as="geometry">
+            <mxPoint x="10" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- courses (1) ── (N) enrollments -->
+        <mxCell id="rel2" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=one;startArrow=crowsFoot;endFill=0;startFill=0;strokeColor=#94A3B8;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="courses" target="enrollments">
+          <mxGeometry x="-0.2" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel2-label" value="1 : N" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=1;labelBackgroundColor=#FFFFFF;resizable=0;points=[];" vertex="1" connectable="0" parent="rel2">
+          <mxGeometry x="-0.3" y="1" relative="1" as="geometry">
+            <mxPoint x="10" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- teachers (1) ── (N) course_assignments -->
+        <mxCell id="rel3" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=one;startArrow=crowsFoot;endFill=0;startFill=0;strokeColor=#94A3B8;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="teachers" target="course_assignments">
+          <mxGeometry x="-0.2" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel3-label" value="1 : N" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=1;labelBackgroundColor=#FFFFFF;resizable=0;points=[];" vertex="1" connectable="0" parent="rel3">
+          <mxGeometry x="-0.3" y="1" relative="1" as="geometry">
+            <mxPoint x="10" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- courses (1) ── (N) course_assignments -->
+        <mxCell id="rel4" value="" style="edgeStyle=entityRelationEdgeStyle;fontSize=12;html=1;endArrow=one;startArrow=crowsFoot;endFill=0;startFill=0;strokeColor=#94A3B8;strokeWidth=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="courses" target="course_assignments">
+          <mxGeometry x="-0.2" y="20" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel4-label" value="1 : N" style="edgeLabel;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#64748B;fontStyle=1;labelBackgroundColor=#FFFFFF;resizable=0;points=[];" vertex="1" connectable="0" parent="rel4">
+          <mxGeometry x="-0.3" y="1" relative="1" as="geometry">
+            <mxPoint x="10" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ============================================================ -->
+        <!-- 图例 -->
+        <!-- ============================================================ -->
+        <mxCell id="legend-title" value="图例" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="40" y="540" width="40" height="20" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-core" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3B82F6;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="564" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-core-text" value="核心实体表（students / courses）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="64" y="562" width="200" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-normal" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10B981;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="280" y="564" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-normal-text" value="业务表（teachers）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="304" y="562" width="150" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-junction" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#64748B;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="470" y="564" width="18" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-junction-text" value="关联表 / 中间表（enrollments / course_assignments）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="494" y="562" width="310" height="18" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend-fk" value="FK" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#8B5CF6;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="586" width="24" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-fk-text" value="外键字段（紫色标注）" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="64" y="586" width="150" height="18" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
